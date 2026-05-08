@@ -1,0 +1,9 @@
+{
+  "//": "Test-aware project for the IDE TypeScript Server. Without this, Cursor/VSCode pick tsconfig.build.json for *.spec.ts files (which excludes them) and report spurious 'Cannot find module' errors. Production builds still use tsconfig.build.json — this file only exists so spec files belong to a project the language service knows about.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["jest", "node"]
+  },
+  "include": ["src/**/*", "test/**/*"]
+}
